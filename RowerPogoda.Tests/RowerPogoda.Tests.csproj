@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<IsPackable>false</IsPackable>
+		<IsTestProject>true</IsTestProject>
+		<RootNamespace>RowerPogoda.Tests</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+		<PackageReference Include="xunit" Version="2.9.3" />
+		<PackageReference Include="xunit.runner.visualstudio" Version="3.1.0" />
+		<!-- Te same pakiety co w aplikacji: potrzebne do kompilacji ViewModelu (Shell) i atrybutów MVVM -->
+		<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+		<PackageReference Include="Microsoft.Maui.Controls" Version="10.0.30" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Using Include="Xunit" />
+		<Using Include="Microsoft.Maui.Controls" />
+	</ItemGroup>
+
+	<!--
+		Aplikacja celuje tylko w Androida i Windows, więc projekt testów (zwykły net10.0)
+		nie może jej referencjonować wprost. Testowany kod, który nie zależy od platformy,
+		dołączamy jako pliki źródłowe (linki) - testy działają na tym samym kodzie co aplikacja.
+	-->
+	<ItemGroup>
+		<Compile Include="..\RowerPogoda\Helpers\*.cs" Link="App\Helpers\%(Filename)%(Extension)" />
+		<Compile Include="..\RowerPogoda\Models\*.cs" Link="App\Models\%(Filename)%(Extension)" />
+		<Compile Include="..\RowerPogoda\Services\*.cs" Link="App\Services\%(Filename)%(Extension)" />
+		<Compile Include="..\RowerPogoda\ViewModels\FavoritesViewModel.cs" Link="App\ViewModels\FavoritesViewModel.cs" />
+	</ItemGroup>
+
+</Project>
