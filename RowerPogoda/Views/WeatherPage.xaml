@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RowerPogoda.ViewModels"
+             xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
+             x:Class="RowerPogoda.Views.WeatherPage"
+             x:DataType="vm:WeatherViewModel"
+             Title="{x:Static res:AppResources.TitleWeather}">
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Entry Placeholder="{x:Static res:AppResources.CityPlaceholder}" Text="{Binding CityName}"
+               SemanticProperties.Description="City" />
+
+        <Button Text="{x:Static res:AppResources.Check}" Command="{Binding SearchCommand}" />
+
+        <Button Text="{x:Static res:AppResources.MyLocation}" Command="{Binding UseLocationCommand}" />
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+        <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
+               TextColor="{AppThemeBinding Light=#B00020, Dark=#FF8A80}" />
+
+        <Label Text="{x:Static res:AppResources.EmptyWeather}" IsVisible="{Binding IsEmptyState}" />
+
+        <VerticalStackLayout IsVisible="{Binding HasResult}" Spacing="10">
+            <Label Text="{Binding Summary}" FontSize="16" />
+            <Label Text="{Binding Verdict}" FontSize="32" FontAttributes="Bold" />
+            <Button Text="{x:Static res:AppResources.AddFavorite}" Command="{Binding AddFavoriteCommand}" />
+        </VerticalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>
