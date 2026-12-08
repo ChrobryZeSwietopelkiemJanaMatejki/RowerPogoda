@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:RowerPogoda.Views"
+       xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
+       x:Class="RowerPogoda.AppShell"
+       Title="{x:Static res:AppResources.TitleWeather}">
+    <TabBar>
+        <ShellContent Title="{x:Static res:AppResources.TabFavorites}" Route="FavoritesPage"
+                      ContentTemplate="{DataTemplate views:FavoritesPage}" />
+        <ShellContent Title="{x:Static res:AppResources.TabWeather}" Route="WeatherPage"
+                      ContentTemplate="{DataTemplate views:WeatherPage}" />
+        <ShellContent Title="{x:Static res:AppResources.TabSettings}" Route="SettingsPage"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+</Shell>
