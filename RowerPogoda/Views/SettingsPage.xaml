@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RowerPogoda.ViewModels"
+             xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
+             x:Class="RowerPogoda.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="{x:Static res:AppResources.TitleSettings}">
+    <VerticalStackLayout Padding="20" Spacing="12">
+        <Label Text="{Binding MaxWind, StringFormat='{0:F0}'}" IsVisible="False" />
+        <Label x:Name="WindLabel" Text="{Binding MaxWind}" />
+        <Slider Minimum="5" Maximum="60" Value="{Binding MaxWind}"
+                SemanticProperties.Description="Max wind" />
+        <Label Text="{x:Static res:AppResources.WindHint}" FontSize="12" />
+
+        <Label Text="{x:Static res:AppResources.Language}" Margin="0,16,0,0" />
+        <Picker ItemsSource="{Binding Languages}"
+                SelectedIndex="{Binding SelectedLanguageIndex}"
+                SemanticProperties.Description="Language" />
+        <Label Text="{x:Static res:AppResources.LanguageHint}" FontSize="12" />
+    </VerticalStackLayout>
+</ContentPage>
