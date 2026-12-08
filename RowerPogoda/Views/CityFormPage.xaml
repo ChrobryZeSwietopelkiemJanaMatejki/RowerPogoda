@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RowerPogoda.ViewModels"
+             xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
+             x:Class="RowerPogoda.Views.CityFormPage"
+             x:DataType="vm:CityFormViewModel"
+             Title="{Binding Title}">
+    <VerticalStackLayout Padding="20" Spacing="10">
+        <Entry Placeholder="{x:Static res:AppResources.CityPlaceholder}" Text="{Binding Name}" />
+        <Entry Placeholder="{x:Static res:AppResources.LatPlaceholder}" Keyboard="Numeric" Text="{Binding Latitude}" />
+        <Entry Placeholder="{x:Static res:AppResources.LonPlaceholder}" Keyboard="Numeric" Text="{Binding Longitude}" />
+        <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B00020, Dark=#FF8A80}" />
+        <Button Text="{x:Static res:AppResources.Save}" Command="{Binding SaveCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
