@@ -4,7 +4,12 @@
        xmlns:views="clr-namespace:RowerPogoda.Views"
        xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
        x:Class="RowerPogoda.AppShell"
-       Title="{x:Static res:AppResources.TitleWeather}">
+       Title="{x:Static res:AppResources.TitleWeather}"
+       Shell.BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B1F27}"
+       Shell.TitleColor="{AppThemeBinding Light=#14171F, Dark=#FFFFFF}"
+       Shell.TabBarBackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B1F27}"
+       Shell.TabBarForegroundColor="{AppThemeBinding Light=#5B46F6, Dark=#7C6BFF}"
+       Shell.TabBarUnselectedColor="{AppThemeBinding Light=#7A8291, Dark=#9CA3AF}">
     <TabBar>
         <ShellContent Title="{x:Static res:AppResources.TabFavorites}" Route="FavoritesPage"
                       ContentTemplate="{DataTemplate views:FavoritesPage}" />

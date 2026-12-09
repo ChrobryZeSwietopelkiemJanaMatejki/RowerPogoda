@@ -14,6 +14,9 @@ public partial class App : Application
         CultureInfo.CurrentUICulture = culture;
         AppResources.Culture = culture;
 
+        var isDark = Preferences.Get("dark_theme", false);
+        UserAppTheme = isDark ? AppTheme.Dark : AppTheme.Light;
+
         InitializeComponent();
     }
 
