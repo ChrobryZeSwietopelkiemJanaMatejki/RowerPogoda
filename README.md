@@ -69,3 +69,4 @@ Scenariusze testów ręcznych opisano w dokumentacji (`docs/`).
 ## Źródło danych
 
 Dane pogodowe i geokodowanie: [Open-Meteo](https://open-meteo.com/) (darmowe API, bez klucza).
+
