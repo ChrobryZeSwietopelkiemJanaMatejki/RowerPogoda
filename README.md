@@ -15,6 +15,7 @@ Projekt zaliczeniowy nr 6 – Bartłomiej Jankowski, klasa IV tp, TEB Edukacja w
 - Trzy wersje językowe (polski, angielski, rosyjski) – pliki `.resx`; zmiana języka działa po restarcie aplikacji.
 - Obsługa stanów ekranu: pusta lista, ładowanie, błąd, brak internetu, nieznalezione miasto.
 - Komunikaty Snackbar (CommunityToolkit.Maui) i opisy dla czytników ekranu (`SemanticProperties`).
+- NOWA WERSJA: Czarny motyw
 
 ## Technologie
 
