@@ -2,7 +2,7 @@
 
 namespace RowerPogoda.ViewModels;
 
-// ViewModel zarządzający ustawieniami aplikacji (limit wiatru i język)
+// ViewModel zarządzający ustawieniami aplikacji (limit wiatru, język i motyw)
 public partial class SettingsViewModel : ObservableObject
 {
     // Kody języków odpowiadające kolejnym pozycjom na liście Languages
@@ -19,6 +19,10 @@ public partial class SettingsViewModel : ObservableObject
     private int selectedLanguageIndex =
         Math.Max(0, Array.IndexOf(Codes, Preferences.Get("lang", "pl")));
 
+    // Stan trybu ciemnego zapisany w preferencjach aplikacji
+    [ObservableProperty]
+    private bool isDarkTheme = Preferences.Get("dark_theme", false);
+
     // Zapisuje nową wartość maksymalnego wiatru w preferencjach aplikacji
     partial void OnMaxWindChanged(double value) => Preferences.Set("max_wind", value);
 
@@ -27,5 +31,13 @@ public partial class SettingsViewModel : ObservableObject
     {
         if (value >= 0 && value < Codes.Length)
             Preferences.Set("lang", Codes[value]);
+    }
+
+    // Zapisuje wybór trybu ciemnego i od razu przełącza motyw aplikacji
+    partial void OnIsDarkThemeChanged(bool value)
+    {
+        Preferences.Set("dark_theme", value);
+        if (Application.Current is not null)
+            Application.Current.UserAppTheme = value ? AppTheme.Dark : AppTheme.Light;
     }
 }

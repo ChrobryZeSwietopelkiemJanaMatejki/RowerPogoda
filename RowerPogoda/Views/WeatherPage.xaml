@@ -5,26 +5,107 @@
              xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
              x:Class="RowerPogoda.Views.WeatherPage"
              x:DataType="vm:WeatherViewModel"
-             Title="{x:Static res:AppResources.TitleWeather}">
-    <VerticalStackLayout Padding="20" Spacing="12">
-        <Entry Placeholder="{x:Static res:AppResources.CityPlaceholder}" Text="{Binding CityName}"
-               SemanticProperties.Description="City" />
+             Title="{x:Static res:AppResources.TitleWeather}"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#111318}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
 
-        <Button Text="{x:Static res:AppResources.Check}" Command="{Binding SearchCommand}" />
+            <!-- Karta wyszukiwania i lokalizacji -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#E2E6EE, Dark=#262B36}"
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B1F27}">
+                <VerticalStackLayout Spacing="12">
+                    <Entry Placeholder="{x:Static res:AppResources.CityPlaceholder}"
+                           Text="{Binding CityName}"
+                           ClearButtonVisibility="WhileEditing"
+                           TextColor="{AppThemeBinding Light=#14171F, Dark=#F3F4F6}"
+                           PlaceholderColor="{AppThemeBinding Light=#7A8291, Dark=#9CA3AF}"
+                           SemanticProperties.Description="City" />
 
-        <Button Text="{x:Static res:AppResources.MyLocation}" Command="{Binding UseLocationCommand}" />
+                    <Button Text="{x:Static res:AppResources.Check}"
+                            Command="{Binding SearchCommand}"
+                            CornerRadius="12"
+                            HeightRequest="46"
+                            FontAttributes="Bold"
+                            BackgroundColor="{AppThemeBinding Light=#5B46F6, Dark=#7C6BFF}"
+                            TextColor="#FFFFFF" />
 
-        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                    <Button Text="{x:Static res:AppResources.MyLocation}"
+                            Command="{Binding UseLocationCommand}"
+                            CornerRadius="12"
+                            HeightRequest="44"
+                            BackgroundColor="{AppThemeBinding Light=#EEF0F6, Dark=#272C38}"
+                            TextColor="{AppThemeBinding Light=#1F2430, Dark=#E5E7EB}" />
+                </VerticalStackLayout>
+            </Border>
 
-        <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}"
-               TextColor="{AppThemeBinding Light=#B00020, Dark=#FF8A80}" />
+            <!-- Ładowanie -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="{AppThemeBinding Light=#5B46F6, Dark=#8B7BFF}"
+                               Margin="0,4" />
 
-        <Label Text="{x:Static res:AppResources.EmptyWeather}" IsVisible="{Binding IsEmptyState}" />
+            <!-- Błąd -->
+            <Border IsVisible="{Binding HasError}"
+                    Padding="14"
+                    StrokeShape="RoundRectangle 12"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#F3C6C8, Dark=#5C2629}"
+                    BackgroundColor="{AppThemeBinding Light=#FDECEC, Dark=#2E1719}">
+                <Label Text="{Binding ErrorMessage}"
+                       FontSize="14"
+                       TextColor="{AppThemeBinding Light=#B00020, Dark=#FF9E9E}" />
+            </Border>
 
-        <VerticalStackLayout IsVisible="{Binding HasResult}" Spacing="10">
-            <Label Text="{Binding Summary}" FontSize="16" />
-            <Label Text="{Binding Verdict}" FontSize="32" FontAttributes="Bold" />
-            <Button Text="{x:Static res:AppResources.AddFavorite}" Command="{Binding AddFavoriteCommand}" />
+            <!-- Stan pusty -->
+            <Border IsVisible="{Binding IsEmptyState}"
+                    Padding="16"
+                    StrokeShape="RoundRectangle 14"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#E2E6EE, Dark=#262B36}"
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B1F27}">
+                <Label Text="{x:Static res:AppResources.EmptyWeather}"
+                       FontSize="14"
+                       HorizontalTextAlignment="Center"
+                       TextColor="{AppThemeBinding Light=#5B6270, Dark=#A6AEBC}" />
+            </Border>
+
+            <!-- Karta wyniku pogody -->
+            <Border IsVisible="{Binding HasResult}"
+                    Padding="18"
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#E2E6EE, Dark=#262B36}"
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B1F27}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding Summary}"
+                           FontSize="15"
+                           LineBreakMode="WordWrap"
+                           TextColor="{AppThemeBinding Light=#374151, Dark=#D1D5DB}" />
+
+                    <Border Padding="14,10"
+                            StrokeShape="RoundRectangle 12"
+                            StrokeThickness="0"
+                            BackgroundColor="{AppThemeBinding Light=#EEF0F6, Dark=#252A36}">
+                        <Label Text="{Binding Verdict}"
+                               FontSize="30"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               TextColor="{AppThemeBinding Light=#14171F, Dark=#FFFFFF}" />
+                    </Border>
+
+                    <Button Text="{x:Static res:AppResources.AddFavorite}"
+                            Command="{Binding AddFavoriteCommand}"
+                            CornerRadius="12"
+                            HeightRequest="44"
+                            Margin="0,4,0,0"
+                            BackgroundColor="{AppThemeBinding Light=#1E293B, Dark=#334155}"
+                            TextColor="#FFFFFF" />
+                </VerticalStackLayout>
+            </Border>
+
         </VerticalStackLayout>
-    </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

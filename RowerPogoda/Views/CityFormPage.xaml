@@ -5,12 +5,55 @@
              xmlns:res="clr-namespace:RowerPogoda.Resources.Strings"
              x:Class="RowerPogoda.Views.CityFormPage"
              x:DataType="vm:CityFormViewModel"
-             Title="{Binding Title}">
-    <VerticalStackLayout Padding="20" Spacing="10">
-        <Entry Placeholder="{x:Static res:AppResources.CityPlaceholder}" Text="{Binding Name}" />
-        <Entry Placeholder="{x:Static res:AppResources.LatPlaceholder}" Keyboard="Numeric" Text="{Binding Latitude}" />
-        <Entry Placeholder="{x:Static res:AppResources.LonPlaceholder}" Keyboard="Numeric" Text="{Binding Longitude}" />
-        <Label Text="{Binding Error}" TextColor="{AppThemeBinding Light=#B00020, Dark=#FF8A80}" />
-        <Button Text="{x:Static res:AppResources.Save}" Command="{Binding SaveCommand}" />
-    </VerticalStackLayout>
+             Title="{Binding Title}"
+             BackgroundColor="{AppThemeBinding Light=#F5F6FA, Dark=#111318}">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="14">
+
+            <!-- Karta formularza miasta -->
+            <Border Padding="16"
+                    StrokeShape="RoundRectangle 16"
+                    StrokeThickness="1"
+                    Stroke="{AppThemeBinding Light=#E2E6EE, Dark=#262B36}"
+                    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1B1F27}">
+                <VerticalStackLayout Spacing="12">
+                    <Entry Placeholder="{x:Static res:AppResources.CityPlaceholder}"
+                           Text="{Binding Name}"
+                           ClearButtonVisibility="WhileEditing"
+                           TextColor="{AppThemeBinding Light=#14171F, Dark=#F3F4F6}"
+                           PlaceholderColor="{AppThemeBinding Light=#7A8291, Dark=#9CA3AF}" />
+
+                    <Entry Placeholder="{x:Static res:AppResources.LatPlaceholder}"
+                           Keyboard="Numeric"
+                           Text="{Binding Latitude}"
+                           ClearButtonVisibility="WhileEditing"
+                           TextColor="{AppThemeBinding Light=#14171F, Dark=#F3F4F6}"
+                           PlaceholderColor="{AppThemeBinding Light=#7A8291, Dark=#9CA3AF}" />
+
+                    <Entry Placeholder="{x:Static res:AppResources.LonPlaceholder}"
+                           Keyboard="Numeric"
+                           Text="{Binding Longitude}"
+                           ClearButtonVisibility="WhileEditing"
+                           TextColor="{AppThemeBinding Light=#14171F, Dark=#F3F4F6}"
+                           PlaceholderColor="{AppThemeBinding Light=#7A8291, Dark=#9CA3AF}" />
+
+                    <!-- Komunikat błędu walidacji -->
+                    <Label Text="{Binding Error}"
+                           FontSize="13"
+                           LineBreakMode="WordWrap"
+                           TextColor="{AppThemeBinding Light=#B00020, Dark=#FF8A80}" />
+
+                    <Button Text="{x:Static res:AppResources.Save}"
+                            Command="{Binding SaveCommand}"
+                            CornerRadius="12"
+                            HeightRequest="46"
+                            Margin="0,4,0,0"
+                            FontAttributes="Bold"
+                            BackgroundColor="{AppThemeBinding Light=#5B46F6, Dark=#7C6BFF}"
+                            TextColor="#FFFFFF" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
